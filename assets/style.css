@@ -43,6 +43,13 @@ details { margin-top: 8px; }
 details > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 details > div { padding: 8px 0 0 4px; }
 table { border-collapse: collapse; margin: 12px 0; }
+/* 窄螢幕：寬表格與獨立數學式各自橫向捲動，不把整頁撐寬 */
+/* position: relative 讓 KaTeX 隱藏的無障礙 MathML（絕對定位）留在捲動框內，不會撐寬整頁 */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; position: relative; }
+@media (max-width: 700px) {
+  table { display: block; max-width: 100%; overflow-x: auto; position: relative; }
+  .page { padding: 20px 16px 64px; }
+}
 th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: center; }
 th { background: #f1efe8; }
 svg { display: block; margin: 12px auto; max-width: 100%; }
