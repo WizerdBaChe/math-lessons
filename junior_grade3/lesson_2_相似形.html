@@ -79,7 +79,7 @@
     <li><strong>對應角相等</strong>：每一個角都與它的對應角相等；</li>
     <li><strong>對應邊成比例</strong>：每一組對應邊的長度比都等於同一個定值 $k$。</li>
   </ol>
-  這個定值 $k$ 稱為<strong>相似比</strong>（或比例常數）。若 $k\gt 1$，表示第二個圖形比較大；若 $0\lt k\lt 1$，表示第二個圖形比較小。<br>
+  這個定值 $k$ 稱為<strong>相似比</strong>（或比例常數）。本講義以「第一個圖形的邊 ÷ 第二個圖形的對應邊」計算 $k$（例如例題 1 的 $k=\dfrac69=\dfrac23$）：若 $0\lt k\lt 1$，表示第二個圖形比較大；若 $k\gt 1$，表示第二個圖形比較小。<br>
   兩個多邊形相似記作「多邊形 $ABCD\sim$ 多邊形 $EFGH$」，讀作「$ABCD$ 相似於 $EFGH$」。
 </div>
 
@@ -133,7 +133,7 @@
     <strong>對應關係：</strong>最短邊 $\overline{AB}=4$ 對應最短邊 $\overline{DE}=6$；中間邊 $\overline{BC}=6$ 對應 $\overline{EF}=9$；最長邊 $\overline{CA}=8$ 對應 $\overline{FD}=12$。<br>
     所以 $A\leftrightarrow D$、$B\leftrightarrow E$、$C\leftrightarrow F$，寫成
     $$\triangle ABC\sim\triangle DEF$$
-    <strong>提醒：</strong>不能寫成 $\triangle ABC\sim\triangle EDF$，因為那表示 $\overline{AB}$ 對應 $\overline{ED}$（長度 $6$），但 $\overline{AB}=4$ 應該對應 $6$ 的 $\overline{DE}$，順序一換就配錯了。
+    <strong>提醒：</strong>不能寫成 $\triangle ABC\sim\triangle EDF$，因為那表示 $A\leftrightarrow E$、$B\leftrightarrow D$、$C\leftrightarrow F$，對應邊變成 $\dfrac{\overline{AB}}{\overline{ED}}=\dfrac46$、$\dfrac{\overline{BC}}{\overline{DF}}=\dfrac6{12}$、$\dfrac{\overline{CA}}{\overline{FE}}=\dfrac89$，三個比不相等，順序一換就配錯了。
   </div></details>
 </div>
 
@@ -322,7 +322,7 @@
   <details><summary>看詳解</summary><div>
     依序相除：$\dfrac36=\dfrac48=\dfrac5{10}=\dfrac12$，三組邊成比例。<br>
     由 SSS 相似，$\triangle ABC\sim\triangle DEF$，相似比為 $1:2$。<br>
-    <strong>補充：</strong>兩者都是直角三角形（$3^2+4^2=5^2$、$6^2+8^2=10^2$），所以也可以用 AA（都有直角，且夾直角的兩邊比同為 $1:2$，用 SAS 也行）。同一個結論可以用不同判定法得到，解題時挑最方便的那一個。
+    <strong>補充：</strong>兩者都是直角三角形（$3^2+4^2=5^2$、$6^2+8^2=10^2$），所以也可以用 SAS（兩者都有直角，且夾直角的兩邊比同為 $1:2$）。只知道「都有直角」只是一組角相等，還不夠用 AA。同一個結論可以用不同判定法得到，解題時挑最方便的那一個。
   </div></details>
 </div>
 
@@ -569,7 +569,7 @@
   <span class="label">為什麼鏡子法也會產生相似三角形？</span>
   光線反射時，<strong>入射角等於反射角</strong>（入射角、反射角都是光線與鏡面法線的夾角，也可以看成光線與鏡面的夾角相等）。加上人與建築物都垂直地面，所以：
   <ul>
-    <li>$\angle$（人腳、鏡子、人眼）$=90^\circ$，$\angle$（建築物底、鏡子、建築物頂）$=90^\circ$；</li>
+    <li>$\angle$（人眼、人腳、鏡子）$=90^\circ$，$\angle$（建築物頂、建築物底、鏡子）$=90^\circ$（直角在人腳與建築物底）；</li>
     <li>光線在鏡子處的兩個夾角相等。</li>
   </ul>
   由 AA，兩個直角三角形相似。於是
