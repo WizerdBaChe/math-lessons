@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中二年級（數A）｜第 1 課 三角函數與單位圓</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中二年級（數A）</a> › 第 1 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中二年級（數A）・第 1 課</div>
+  <h1>三角函數與單位圓</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解「廣義角」：角可以超過 $360^\circ$，也可以是負的；會找同界角並判斷角所在的象限。</li>
+    <li>會用「終邊上一點的坐標」定義任意角的六個三角函數，並熟悉單位圓上 $P(\cos\theta,\sin\theta)$ 的意義。</li>
+    <li>會判斷三角函數在各象限的正負，並運用平方關係、商數關係求值。</li>
+    <li>會把任意角的三角函數化成銳角的三角函數（負角、$180^\circ\pm\theta$、$90^\circ\pm\theta$ 的公式）。</li>
+    <li>認識弧度量，會做度與弧度的換算，並計算扇形的弧長與面積。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li>高一第 17 課<a href="../senior_grade1/lesson_17_三角比.html">「三角比」</a>：直角三角形中，銳角 $\theta$ 的
+      $\sin\theta=\dfrac{\text{對邊}}{\text{斜邊}}$、$\cos\theta=\dfrac{\text{鄰邊}}{\text{斜邊}}$、$\tan\theta=\dfrac{\text{對邊}}{\text{鄰邊}}$。</li>
+    <li>特殊角的三角比：$\sin30^\circ=\tfrac12$、$\cos30^\circ=\tfrac{\sqrt3}{2}$、$\tan30^\circ=\tfrac{\sqrt3}{3}$；$\sin45^\circ=\cos45^\circ=\tfrac{\sqrt2}{2}$、$\tan45^\circ=1$；$\sin60^\circ=\tfrac{\sqrt3}{2}$、$\cos60^\circ=\tfrac12$、$\tan60^\circ=\sqrt3$。</li>
+    <li>平方關係 $\sin^2\theta+\cos^2\theta=1$、商數關係 $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$、餘角關係 $\sin(90^\circ-\theta)=\cos\theta$。</li>
+    <li>高一第 4 課「直線方程式」與第 6 課「圓與直線的關係」：坐標平面、兩點距離公式 $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$、圓 $x^2+y^2=1$。</li>
+    <li>圓周長 $2\pi r$、圓面積 $\pi r^2$。</li>
+  </ul>
+</div>
+
+<h2>引言：為什麼三角比要升級成三角函數？</h2>
+<p>高一學的三角比，是放在<strong>直角三角形</strong>裡定義的，所以角度只能介於 $0^\circ$ 到 $90^\circ$ 之間。可是生活中很多「轉動」的現象，角度根本不會停在 $90^\circ$：摩天輪轉一圈是 $360^\circ$、轉兩圈是 $720^\circ$；時鐘的指針是順時針轉的；引擎、齒輪、交流電、聲波都在一圈又一圈地週期變化。</p>
+<p>要描述這些現象，我們需要兩件事：</p>
+<ol>
+  <li>把「角」推廣成可以描述<strong>任意旋轉量</strong>的「廣義角」（可以大於 $360^\circ$、可以是負的）；</li>
+  <li>把 $\sin$、$\cos$、$\tan$ 的定義從直角三角形「搬到坐標平面上」，讓任何角都有三角函數值。</li>
+</ol>
+<p>搬到坐標平面之後，最好用的工具就是<strong>單位圓</strong>（半徑 1 的圓）：角 $\theta$ 的終邊與單位圓的交點正好是 $(\cos\theta,\sin\theta)$。這個想法是後面所有三角內容（正餘弦定理、和角公式、三角函數圖形、向量、複數）的基礎，所以這一課務必學紮實。</p>
+
+<h2>一、廣義角與同界角</h2>
+<p>先想一個問題：摩天輪的車廂從最右邊出發，逆時針轉了一圈又四分之一圈，它轉了幾度？答案是 $360^\circ+90^\circ=450^\circ$。如果它反方向（順時針）轉了四分之一圈呢？為了區分方向，我們把它記為 $-90^\circ$。這就是「廣義角」的想法：角是<strong>一條射線繞著端點旋轉的量</strong>，同時記錄「轉多少」與「往哪轉」。</p>
+
+<div class="box def">
+  <span class="label">定義　有向角、標準位置角、廣義角</span>
+  <ul>
+    <li>一條射線從<strong>始邊</strong>繞端點旋轉到<strong>終邊</strong>所形成的角稱為<strong>有向角</strong>。<strong>逆時針</strong>旋轉為<strong>正角</strong>，<strong>順時針</strong>旋轉為<strong>負角</strong>。</li>
+    <li>在坐標平面上，若角的頂點在原點 $O$、始邊在 $x$ 軸正向，稱這個角在<strong>標準位置</strong>。</li>
+    <li>標準位置角的終邊落在第幾象限，就稱它為<strong>第幾象限角</strong>；終邊落在坐標軸上的角（如 $0^\circ,90^\circ,180^\circ,270^\circ$）稱為<strong>象限角</strong>，不屬於任何象限。</li>
+  </ul>
+</div>
+
+<div class="box def">
+  <span class="label">定義　同界角</span>
+  在標準位置時，終邊相同的角稱為<strong>同界角</strong>。因為多轉（或少轉）整數圈，終邊位置不變，所以
+  $$\theta \text{ 的同界角} = \theta + 360^\circ\times k,\quad k \text{ 為整數}.$$
+  例如 $30^\circ$、$390^\circ$、$750^\circ$、$-330^\circ$ 互為同界角。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　怎麼快速找同界角？</span>
+  找「最小正同界角」就是把角加上或減去 $360^\circ$ 的整數倍，讓它落在 $0^\circ\le\theta&lt;360^\circ$。做法和「除以 360 取餘數」一樣：
+  <ul>
+    <li>$1234^\circ$：$1234=360\times3+154$，所以最小正同界角是 $154^\circ$。</li>
+    <li>負角先加上夠多圈：$-1000^\circ+360^\circ\times3=80^\circ$。</li>
+  </ul>
+  因為同界角的終邊完全相同，所以之後定義的三角函數值也會完全相同——這就是三角函數「每 $360^\circ$ 重複一次」（週期性）的根源。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）</span>
+  求 $-1000^\circ$ 的最小正同界角，並判斷 $-1000^\circ$ 是第幾象限角。
+  <details><summary>看詳解</summary><div>
+    看到負角，先想到「加上 $360^\circ$ 的整數倍讓它變成 $0^\circ\sim360^\circ$」。<br>
+    $-1000^\circ+360^\circ\times2=-280^\circ$ 還是負的，再加一圈：$-1000^\circ+360^\circ\times3=80^\circ$。<br>
+    所以最小正同界角是 $80^\circ$。因為 $0^\circ&lt;80^\circ&lt;90^\circ$，終邊在第一象限，$-1000^\circ$ 是<strong>第一象限角</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（基本）</span>
+  求 $1234^\circ$ 介於 $-360^\circ$ 與 $0^\circ$ 之間的同界角，並判斷其象限。
+  <details><summary>看詳解</summary><div>
+    先求最小正同界角：$1234^\circ-360^\circ\times3=154^\circ$。<br>
+    要落在 $-360^\circ\sim0^\circ$，再減一圈：$154^\circ-360^\circ=-206^\circ$。<br>
+    $154^\circ$ 在 $90^\circ$ 與 $180^\circ$ 之間，所以是<strong>第二象限角</strong>；答案 $-206^\circ$。<br>
+    （檢查：$-206^\circ$ 順時針轉 $206^\circ$，超過 $180^\circ$ 又多 $26^\circ$，終邊確實在第二象限。）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（進階）</span>
+  若 $\theta$ 是第二象限角，則 $\dfrac{\theta}{2}$ 可能是第幾象限角？
+  <details><summary>看詳解</summary><div>
+    看到「第二象限角」，不能只寫 $90^\circ&lt;\theta&lt;180^\circ$，因為還有它所有的同界角！正確寫法是
+    $$90^\circ+360^\circ k&lt;\theta&lt;180^\circ+360^\circ k\quad(k\text{ 為整數}).$$
+    全部除以 2：$45^\circ+180^\circ k&lt;\dfrac{\theta}{2}&lt;90^\circ+180^\circ k$。<br>
+    $k$ 為偶數（如 $k=0$）：$45^\circ&lt;\dfrac\theta2&lt;90^\circ$，第一象限；<br>
+    $k$ 為奇數（如 $k=1$）：$225^\circ&lt;\dfrac\theta2&lt;270^\circ$，第三象限。<br>
+    所以 $\dfrac\theta2$ 是<strong>第一或第三象限角</strong>。
+  </div></details>
+</div>
+
+<h2>二、廣義角的三角函數（坐標定義）</h2>
+<p>銳角的三角比用「對邊、鄰邊、斜邊」定義。現在角可能是 $150^\circ$、$-200^\circ$，根本畫不出直角三角形。怎麼辦？我們觀察：把銳角 $\theta$ 放在標準位置，在終邊上取一點 $P(x,y)$，令 $r=\overline{OP}$，從 $P$ 作 $x$ 軸的垂線，就得到一個直角三角形，其中<strong>鄰邊 $=x$、對邊 $=y$、斜邊 $=r$</strong>。於是 $\sin\theta=\dfrac yr$、$\cos\theta=\dfrac xr$、$\tan\theta=\dfrac yx$。</p>
+<p>這個寫法只用到「終邊上一點的坐標」，完全不需要三角形！所以我們就用它來定義任意角的三角函數，而 $x$、$y$ 的正負號會自動告訴我們方向。</p>
+
+<svg width="420" height="260" viewBox="0 0 420 260" role="img" aria-label="標準位置角 θ 的終邊通過第二象限的點 P(−3,4)，OP 長為 5">
+  <line x1="20" y1="160" x2="400" y2="160" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="400,160 390,155 390,165" fill="#1f2933"/>
+  <line x1="200" y1="250" x2="200" y2="15" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="200,15 195,25 205,25" fill="#1f2933"/>
+  <text x="405" y="178" font-size="14" fill="#1f2933">x</text>
+  <text x="208" y="20" font-size="14" fill="#1f2933">y</text>
+  <text x="186" y="176" font-size="13" fill="#1f2933">O</text>
+  <!-- 單位 30px：P(-3,4) -> (110,40) -->
+  <line x1="200" y1="160" x2="110" y2="40" stroke="#2f5d8a" stroke-width="2.5"/>
+  <line x1="110" y1="40" x2="110" y2="160" stroke="#888" stroke-dasharray="5,4"/>
+  <circle cx="110" cy="40" r="5" fill="#2f5d8a"/>
+  <text x="62" y="36" font-size="14" fill="#2f5d8a">P(−3, 4)</text>
+  <text x="160" y="88" font-size="14" fill="#2f5d8a">r = 5</text>
+  <text x="96" y="178" font-size="13" fill="#1f2933">−3</text>
+  <text x="114" y="108" font-size="13" fill="#888">4</text>
+  <path d="M230,160 A30,30 0 0 0 182,136" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <polygon points="182,136 186,146 192,138" fill="#c0392b"/>
+  <text x="236" y="128" font-size="14" fill="#c0392b">θ</text>
+</svg>
+
+<div class="box def">
+  <span class="label">定義　廣義角的三角函數</span>
+  設 $\theta$ 為標準位置角，$P(x,y)$ 是其終邊上異於原點的任一點，$r=\overline{OP}=\sqrt{x^2+y^2}&gt;0$，定義
+  $$\sin\theta=\frac yr,\quad \cos\theta=\frac xr,\quad \tan\theta=\frac yx\ (x\ne0),$$
+  $$\cot\theta=\frac xy\ (y\ne0),\quad \sec\theta=\frac rx\ (x\ne0),\quad \csc\theta=\frac ry\ (y\ne0).$$
+  分別稱為正弦、餘弦、正切、餘切、正割、餘割。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　這個定義跟取哪一點無關？</span>
+  若在同一條終邊上取另一點 $Q(x',y')$，因為 $Q$ 與 $P$ 在同一條從原點出發的射線上，存在正數 $t$ 使 $x'=tx$、$y'=ty$，於是 $r'=\sqrt{t^2x^2+t^2y^2}=tr$。所以
+  $$\frac{y'}{r'}=\frac{ty}{tr}=\frac yr,$$
+  其他比值也一樣，$t$ 全部約掉。這和三角比「相似三角形的邊長比相同」是同一件事。<br>
+  另外，當 $\theta$ 是銳角時，這個定義和高一的三角比完全一致，所以它是三角比的「推廣」而不是另起爐灶。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本）</span>
+  標準位置角 $\theta$ 的終邊通過點 $P(-3,4)$（如上圖），求 $\theta$ 的六個三角函數值。
+  <details><summary>看詳解</summary><div>
+    看到「終邊過某點」，先想到：算出 $r$，再直接套定義。<br>
+    $r=\sqrt{(-3)^2+4^2}=5$。<br>
+    $\sin\theta=\dfrac yr=\dfrac45$，$\cos\theta=\dfrac xr=-\dfrac35$，$\tan\theta=\dfrac yx=-\dfrac43$，<br>
+    $\cot\theta=\dfrac xy=-\dfrac34$，$\sec\theta=\dfrac rx=-\dfrac53$，$\csc\theta=\dfrac ry=\dfrac54$。<br>
+    注意 $r$ 永遠取正，正負號完全由 $x,y$ 決定。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（基本）</span>
+  求 $0^\circ$、$90^\circ$、$180^\circ$、$270^\circ$ 的 $\sin$、$\cos$、$\tan$ 值。
+  <details><summary>看詳解</summary><div>
+    象限角的終邊在坐標軸上，取終邊上距離原點 1 的點最方便（$r=1$）：<br>
+    $0^\circ$：$P(1,0)$；$90^\circ$：$P(0,1)$；$180^\circ$：$P(-1,0)$；$270^\circ$：$P(0,-1)$。
+    <table>
+      <tr><th>$\theta$</th><th>$0^\circ$</th><th>$90^\circ$</th><th>$180^\circ$</th><th>$270^\circ$</th></tr>
+      <tr><td>$\sin\theta=y$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$-1$</td></tr>
+      <tr><td>$\cos\theta=x$</td><td>$1$</td><td>$0$</td><td>$-1$</td><td>$0$</td></tr>
+      <tr><td>$\tan\theta=\frac yx$</td><td>$0$</td><td>不存在</td><td>$0$</td><td>不存在</td></tr>
+    </table>
+    $90^\circ$ 與 $270^\circ$ 時 $x=0$，分母為 0，所以 $\tan$ 沒有定義。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（進階）</span>
+  已知 $\theta$ 為第四象限角，且終邊在直線 $y=-2x$ 上，求 $\sin\theta$、$\cos\theta$、$\tan\theta$。
+  <details><summary>看詳解</summary><div>
+    直線 $y=-2x$ 通過第二、四象限，終邊是其中一半射線。題目說第四象限，所以要取 $x&gt;0$、$y&lt;0$ 的點，例如 $x=1$ 時 $y=-2$，$P(1,-2)$。<br>
+    $r=\sqrt{1+4}=\sqrt5$。<br>
+    $\sin\theta=\dfrac{-2}{\sqrt5}=-\dfrac{2\sqrt5}{5}$，$\cos\theta=\dfrac1{\sqrt5}=\dfrac{\sqrt5}{5}$，$\tan\theta=\dfrac{-2}{1}=-2$。<br>
+    想一想：若改成第二象限，取 $P(-1,2)$，$\sin$、$\cos$ 都會變號，但 $\tan$ 仍是 $-2$（正切就是終邊的斜率）。
+  </div></details>
+</div>
+
+<h2>三、單位圓、象限符號與基本關係</h2>
+<p>既然終邊上取哪一點都可以，那就取「離原點距離 1」的那一點，讓 $r=1$。這些點全部落在<strong>單位圓</strong> $x^2+y^2=1$ 上，而定義直接化簡成 $\sin\theta=y$、$\cos\theta=x$。</p>
+
+<svg width="420" height="320" viewBox="0 0 420 320" role="img" aria-label="單位圓：角 θ=150° 的終邊與單位圓交於 P(cosθ, sinθ)，P 的 x 坐標為 cosθ、y 坐標為 sinθ">
+  <line x1="40" y1="170" x2="380" y2="170" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="380,170 370,165 370,175" fill="#1f2933"/>
+  <line x1="200" y1="310" x2="200" y2="20" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="200,20 195,30 205,30" fill="#1f2933"/>
+  <text x="385" y="188" font-size="14" fill="#1f2933">x</text>
+  <text x="208" y="26" font-size="14" fill="#1f2933">y</text>
+  <circle cx="200" cy="170" r="120" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="325" y="188" font-size="13" fill="#1f2933">1</text>
+  <text x="56" y="188" font-size="13" fill="#1f2933">−1</text>
+  <text x="206" y="44" font-size="13" fill="#1f2933">1</text>
+  <text x="206" y="306" font-size="13" fill="#1f2933">−1</text>
+  <text x="186" y="186" font-size="13" fill="#1f2933">O</text>
+  <!-- θ = 150°: P = (200-103.92, 170-60) -->
+  <line x1="200" y1="170" x2="96.08" y2="110" stroke="#2f5d8a" stroke-width="2.5"/>
+  <line x1="96.08" y1="110" x2="96.08" y2="170" stroke="#888" stroke-dasharray="5,4"/>
+  <line x1="96.08" y1="110" x2="200" y2="110" stroke="#888" stroke-dasharray="5,4"/>
+  <circle cx="96.08" cy="110" r="5" fill="#2f5d8a"/>
+  <text x="14" y="76" font-size="14" fill="#2f5d8a">P(cos θ, sin θ)</text>
+  <text x="70" y="200" font-size="13" fill="#888">cos θ</text>
+  <text x="206" y="114" font-size="13" fill="#888">sin θ</text>
+  <path d="M230,170 A30,30 0 0 0 174.02,155" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="238" y="146" font-size="14" fill="#c0392b">θ</text>
+</svg>
+<p>上圖中 $\theta=150^\circ$，交點 $P$ 在第二象限：$P$ 的 $x$ 坐標 $\cos150^\circ=-\tfrac{\sqrt3}{2}$（負），$y$ 坐標 $\sin150^\circ=\tfrac12$（正）。</p>
+
+<div class="box thm">
+  <span class="label">性質　單位圓上的三角函數</span>
+  標準位置角 $\theta$ 的終邊與單位圓的交點為
+  $$P(\cos\theta,\ \sin\theta),\qquad \tan\theta=\frac{\sin\theta}{\cos\theta}\ \text{（即直線 }OP\text{ 的斜率）}.$$
+  因為 $P$ 在單位圓上，$-1\le\cos\theta\le1$、$-1\le\sin\theta\le1$；$\tan\theta$ 則可以是任意實數。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　各象限的正負號</span>
+  <table>
+    <tr><th></th><th>第一象限</th><th>第二象限</th><th>第三象限</th><th>第四象限</th></tr>
+    <tr><td>$\sin\theta$（看 $y$）</td><td>$+$</td><td>$+$</td><td>$-$</td><td>$-$</td></tr>
+    <tr><td>$\cos\theta$（看 $x$）</td><td>$+$</td><td>$-$</td><td>$-$</td><td>$+$</td></tr>
+    <tr><td>$\tan\theta$（看 $\frac yx$）</td><td>$+$</td><td>$-$</td><td>$+$</td><td>$-$</td></tr>
+  </table>
+  口訣：「<strong>一全、二正（弦）、三切、四餘（弦）</strong>」——各象限中為正的函數。$\csc,\sec,\cot$ 分別與 $\sin,\cos,\tan$ 同號（互為倒數）。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　基本關係式（對所有有定義的 $\theta$ 成立）</span>
+  <ul>
+    <li>平方關係：$\sin^2\theta+\cos^2\theta=1$，$1+\tan^2\theta=\sec^2\theta$，$1+\cot^2\theta=\csc^2\theta$。</li>
+    <li>商數關係：$\tan\theta=\dfrac{\sin\theta}{\cos\theta}$，$\cot\theta=\dfrac{\cos\theta}{\sin\theta}$。</li>
+    <li>倒數關係：$\sin\theta\csc\theta=1$，$\cos\theta\sec\theta=1$，$\tan\theta\cot\theta=1$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　平方關係在任何象限都成立？</span>
+  由定義 $\sin\theta=\dfrac yr$、$\cos\theta=\dfrac xr$，所以
+  $$\sin^2\theta+\cos^2\theta=\frac{y^2+x^2}{r^2}=\frac{r^2}{r^2}=1.$$
+  這只用到 $r^2=x^2+y^2$（距離公式），跟 $x,y$ 的正負無關。兩邊同除以 $\cos^2\theta$ 得 $\tan^2\theta+1=\sec^2\theta$；同除以 $\sin^2\theta$ 得 $1+\cot^2\theta=\csc^2\theta$。<br>
+  <strong>重點：</strong>平方關係只能決定「絕對值」，正負號一定要另外由象限決定。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（基本）</span>
+  已知 $\sin\theta=-\dfrac5{13}$，且 $\theta$ 為第三象限角，求 $\cos\theta$ 與 $\tan\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>方法一（平方關係）：</strong>$\cos^2\theta=1-\dfrac{25}{169}=\dfrac{144}{169}$，所以 $\cos\theta=\pm\dfrac{12}{13}$。第三象限 $\cos&lt;0$，取 $\cos\theta=-\dfrac{12}{13}$。$\tan\theta=\dfrac{-5/13}{-12/13}=\dfrac5{12}$。<br>
+    <strong>方法二（畫點）：</strong>$\sin\theta=\dfrac yr=\dfrac{-5}{13}$，取 $y=-5$、$r=13$；第三象限 $x&lt;0$，$x=-\sqrt{169-25}=-12$。直接讀出 $\cos\theta=-\dfrac{12}{13}$、$\tan\theta=\dfrac{-5}{-12}=\dfrac5{12}$。<br>
+    方法二把「正負號」畫在圖上，不容易出錯，推薦使用。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（基本）</span>
+  已知 $\tan\theta=-2$ 且 $\sin\theta&gt;0$，求 $\sin\theta$、$\cos\theta$。
+  <details><summary>看詳解</summary><div>
+    先判斷象限：$\tan&lt;0$ 表示第二或第四象限；$\sin&gt;0$ 表示第一或第二象限。兩者同時成立 → <strong>第二象限</strong>。<br>
+    $\tan\theta=\dfrac yx=-2$，第二象限 $x&lt;0,\ y&gt;0$，取 $P(-1,2)$，$r=\sqrt5$。<br>
+    $\sin\theta=\dfrac2{\sqrt5}=\dfrac{2\sqrt5}5$，$\cos\theta=\dfrac{-1}{\sqrt5}=-\dfrac{\sqrt5}5$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階）</span>
+  已知 $\sin\theta+\cos\theta=\dfrac15$，且 $0^\circ&lt;\theta&lt;180^\circ$，求 (1) $\sin\theta\cos\theta$；(2) $\sin\theta-\cos\theta$；(3) $\tan\theta$。
+  <details><summary>看詳解</summary><div>
+    看到 $\sin\theta+\cos\theta$，先想到「平方」：$(\sin\theta+\cos\theta)^2=\sin^2\theta+\cos^2\theta+2\sin\theta\cos\theta=1+2\sin\theta\cos\theta$。<br>
+    (1) $\dfrac1{25}=1+2\sin\theta\cos\theta$，得 $\sin\theta\cos\theta=-\dfrac{12}{25}$。<br>
+    (2) $(\sin\theta-\cos\theta)^2=1-2\sin\theta\cos\theta=1+\dfrac{24}{25}=\dfrac{49}{25}$，所以 $\sin\theta-\cos\theta=\pm\dfrac75$。<br>
+    判斷正負：$0^\circ&lt;\theta&lt;180^\circ$ 時 $\sin\theta&gt;0$；又 $\sin\theta\cos\theta&lt;0$，故 $\cos\theta&lt;0$。所以 $\sin\theta-\cos\theta&gt;0$，取 $\dfrac75$。<br>
+    (3) 聯立 $\sin\theta+\cos\theta=\dfrac15$、$\sin\theta-\cos\theta=\dfrac75$，得 $\sin\theta=\dfrac45$、$\cos\theta=-\dfrac35$，所以 $\tan\theta=-\dfrac43$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　三角函數線（舊課綱內容）</span>
+  在單位圓上，三個函數都可以看成「線段長」：設終邊交單位圓於 $P$，$P$ 在 $x$ 軸上的垂足為 $M$，過 $A(1,0)$ 作切線 $x=1$ 交直線 $OP$ 於 $T$，則
+  <ul>
+    <li>正弦線 $\overline{MP}$ 的有向長度 $=\sin\theta$；餘弦線 $\overline{OM}$ 的有向長度 $=\cos\theta$；</li>
+    <li>正切線 $\overline{AT}$ 的有向長度 $=\tan\theta$（因為 $T$ 在直線 $y=x\tan\theta$ 上且 $x=1$）。</li>
+  </ul>
+  由面積比較「$\triangle OAP\subset$ 扇形 $OAP\subset\triangle OAT$」可得：當 $0&lt;\theta&lt;\dfrac\pi2$（弧度，見第五節）時
+  $$\sin\theta&lt;\theta&lt;\tan\theta.$$
+  <strong>例：</strong>比較 $\sin1$、$1$、$\tan1$（單位為弧度）的大小。<br>
+  <details><summary>看詳解</summary><div>
+    $1$ 弧度 $\approx57.3^\circ$ 介於 $0$ 與 $\dfrac\pi2$ 之間。三角形 $OAP$ 面積 $=\tfrac12\cdot1\cdot\sin\theta$，扇形面積 $=\tfrac12\cdot1^2\cdot\theta$，三角形 $OAT$ 面積 $=\tfrac12\cdot1\cdot\tan\theta$，三者由小而大，所以 $\sin1&lt;1&lt;\tan1$（實際約 $0.841&lt;1&lt;1.557$）。
+  </div></details>
+</div>
+
+<h2>四、任意角化成銳角：負角、$180^\circ\pm\theta$、$90^\circ\pm\theta$</h2>
+<p>計算機出現以前，人們只查得到 $0^\circ\sim90^\circ$ 的三角函數表。$\sin210^\circ$、$\cos(-240^\circ)$ 怎麼算？關鍵是：在單位圓上，這些角的終邊和某個銳角的終邊<strong>對稱</strong>，所以坐標只差正負號或 $x,y$ 對調。</p>
+
+<div class="box thm">
+  <span class="label">公式　單位圓上的對稱關係（設 $P(\cos\theta,\sin\theta)=(x,y)$）</span>
+  <table>
+    <tr><th>角</th><th>對稱方式</th><th>交點坐標</th><th>結果</th></tr>
+    <tr><td>$-\theta$</td><td>對 $x$ 軸對稱</td><td>$(x,-y)$</td><td>$\sin(-\theta)=-\sin\theta,\ \cos(-\theta)=\cos\theta,\ \tan(-\theta)=-\tan\theta$</td></tr>
+    <tr><td>$180^\circ-\theta$</td><td>對 $y$ 軸對稱</td><td>$(-x,y)$</td><td>$\sin=\sin\theta,\ \cos=-\cos\theta,\ \tan=-\tan\theta$</td></tr>
+    <tr><td>$180^\circ+\theta$</td><td>對原點對稱</td><td>$(-x,-y)$</td><td>$\sin=-\sin\theta,\ \cos=-\cos\theta,\ \tan=\tan\theta$</td></tr>
+    <tr><td>$360^\circ-\theta$</td><td>與 $-\theta$ 同界</td><td>$(x,-y)$</td><td>$\sin=-\sin\theta,\ \cos=\cos\theta,\ \tan=-\tan\theta$</td></tr>
+    <tr><td>$90^\circ-\theta$</td><td>對直線 $y=x$ 對稱</td><td>$(y,x)$</td><td>$\sin=\cos\theta,\ \cos=\sin\theta,\ \tan=\cot\theta$</td></tr>
+    <tr><td>$90^\circ+\theta$</td><td>逆時針轉 $90^\circ$</td><td>$(-y,x)$</td><td>$\sin=\cos\theta,\ \cos=-\sin\theta,\ \tan=-\cot\theta$</td></tr>
+  </table>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　坐標為什麼會這樣變？</span>
+  <ul>
+    <li>$-\theta$：順時針轉 $\theta$ 和逆時針轉 $\theta$ 的終邊，剛好以 $x$ 軸為鏡子互相對稱，所以 $y$ 變號、$x$ 不變。</li>
+    <li>$180^\circ+\theta$：先轉 $\theta$ 再多轉半圈，點跑到正對面，$(x,y)\to(-x,-y)$。</li>
+    <li>$180^\circ-\theta$：等於 $180^\circ+(-\theta)$，先對 $x$ 軸對稱得 $(x,-y)$，再對原點對稱得 $(-x,y)$。</li>
+    <li>$90^\circ+\theta$：把點 $(x,y)$ 逆時針轉 $90^\circ$。轉 $90^\circ$ 後，原本指向 $x$ 軸正向的 $(1,0)$ 變成 $(0,1)$，指向 $y$ 軸正向的 $(0,1)$ 變成 $(-1,0)$，所以 $(x,y)=x(1,0)+y(0,1)\to x(0,1)+y(-1,0)=(-y,x)$。</li>
+    <li>$90^\circ-\theta$：等於 $90^\circ+(-\theta)$，把 $(x,-y)$ 轉 $90^\circ$ 得 $(y,x)$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 小技巧　「奇變偶不變，符號看象限」</span>
+  把角寫成 $90^\circ\times n\pm\theta$：
+  <ol>
+    <li><strong>函數名稱：</strong>$n$ 為奇數時 $\sin\leftrightarrow\cos$、$\tan\leftrightarrow\cot$ 互換；$n$ 為偶數時名稱不變。</li>
+    <li><strong>正負號：</strong>把 $\theta$ 暫時「當成銳角」，看 $90^\circ\times n\pm\theta$ 落在哪一象限，用<strong>原來的函數</strong>在該象限的正負號。</li>
+  </ol>
+  例：$\cos(270^\circ-\theta)$：$n=3$ 為奇數，$\cos$ 變 $\sin$；$\theta$ 當銳角時 $270^\circ-\theta$ 在第三象限，$\cos$ 在第三象限為負，所以 $\cos(270^\circ-\theta)=-\sin\theta$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（基本）</span>
+  求下列各值：(1) $\sin750^\circ$　(2) $\cos(-240^\circ)$　(3) $\tan1125^\circ$　(4) $\sin210^\circ$　(5) $\cos315^\circ$　(6) $\tan120^\circ$
+  <details><summary>看詳解</summary><div>
+    步驟：先用同界角化到 $0^\circ\sim360^\circ$，再找參考角（終邊與 $x$ 軸的銳夾角），最後依象限定正負。<br>
+    (1) $750^\circ-720^\circ=30^\circ$，$\sin750^\circ=\sin30^\circ=\dfrac12$。<br>
+    (2) 餘弦是偶函數：$\cos(-240^\circ)=\cos240^\circ=\cos(180^\circ+60^\circ)=-\cos60^\circ=-\dfrac12$。<br>
+    (3) $1125^\circ-1080^\circ=45^\circ$，$\tan1125^\circ=\tan45^\circ=1$。<br>
+    (4) $210^\circ=180^\circ+30^\circ$，第三象限 $\sin&lt;0$：$\sin210^\circ=-\dfrac12$。<br>
+    (5) $315^\circ=360^\circ-45^\circ$，第四象限 $\cos&gt;0$：$\cos315^\circ=\dfrac{\sqrt2}2$。<br>
+    (6) $120^\circ=180^\circ-60^\circ$，第二象限 $\tan&lt;0$：$\tan120^\circ=-\sqrt3$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階）</span>
+  化簡 $\dfrac{\sin(180^\circ+\theta)\cos(90^\circ-\theta)\tan(-\theta)}{\cos(180^\circ-\theta)\sin(270^\circ+\theta)\tan(360^\circ-\theta)}$。
+  <details><summary>看詳解</summary><div>
+    逐項化簡（$\theta$ 當銳角判斷符號）：<br>
+    $\sin(180^\circ+\theta)=-\sin\theta$（第三象限，$\sin$ 負）；$\cos(90^\circ-\theta)=\sin\theta$；$\tan(-\theta)=-\tan\theta$。<br>
+    分子 $=(-\sin\theta)(\sin\theta)(-\tan\theta)=\sin^2\theta\tan\theta$。<br>
+    $\cos(180^\circ-\theta)=-\cos\theta$；$\sin(270^\circ+\theta)$：奇數倍 → 變 $\cos$，$270^\circ+\theta$ 在第四象限，$\sin$ 為負，故 $=-\cos\theta$；$\tan(360^\circ-\theta)=-\tan\theta$。<br>
+    分母 $=(-\cos\theta)(-\cos\theta)(-\tan\theta)=-\cos^2\theta\tan\theta$。<br>
+    原式 $=\dfrac{\sin^2\theta\tan\theta}{-\cos^2\theta\tan\theta}=-\tan^2\theta$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階）</span>
+  求 $\sin^21^\circ+\sin^22^\circ+\sin^23^\circ+\cdots+\sin^289^\circ$。
+  <details><summary>看詳解</summary><div>
+    89 項硬算不可能，看到「角度從 $1^\circ$ 到 $89^\circ$」，先想到<strong>頭尾配對成互餘</strong>：$\sin(90^\circ-k)=\cos k$，所以
+    $$\sin^2k^\circ+\sin^2(90-k)^\circ=\sin^2k^\circ+\cos^2k^\circ=1.$$
+    $k=1,2,\dots,44$ 可配成 44 對，每對和為 1；剩下中間的 $\sin^245^\circ=\dfrac12$。<br>
+    總和 $=44+\dfrac12=\dfrac{89}2$。
+  </div></details>
+</div>
+
+<h2>五、弧度量</h2>
+<p>「$360^\circ$ 一圈」是古巴比倫人的人為規定。數學上更自然的量角方式，是直接用「圓弧長」：在單位圓上，角 $\theta$ 所對的弧有多長，角就是多少。這就是<strong>弧度</strong>。之後學微積分時，只有用弧度，$\sin x$ 的導數才會恰好是 $\cos x$，所以高中之後的數學幾乎都用弧度。</p>
+
+<div class="box def">
+  <span class="label">定義　弧度（rad）</span>
+  在半徑為 $r$ 的圓中，<strong>弧長等於半徑</strong>的弧所對的圓心角，稱為 <strong>1 弧度</strong>。<br>
+  一般地，圓心角 $\theta$（弧度）$=\dfrac{\text{所對弧長 } s}{\text{半徑 } r}$。單位「弧度」通常省略不寫：寫 $\sin2$ 就是指 $\sin(2\text{ 弧度})$。
+</div>
+
+<div class="box thm">
+  <span class="label">公式　度與弧度的換算</span>
+  一圈的弧長是 $2\pi r$，所以一圈 $=\dfrac{2\pi r}{r}=2\pi$ 弧度，即
+  $$\pi\text{ 弧度}=180^\circ,\qquad 1\text{ 弧度}=\frac{180^\circ}{\pi}\approx57.3^\circ,\qquad 1^\circ=\frac{\pi}{180}\text{ 弧度}.$$
+  <table>
+    <tr><th>度</th><td>$0^\circ$</td><td>$30^\circ$</td><td>$45^\circ$</td><td>$60^\circ$</td><td>$90^\circ$</td><td>$120^\circ$</td><td>$135^\circ$</td><td>$150^\circ$</td><td>$180^\circ$</td><td>$270^\circ$</td><td>$360^\circ$</td></tr>
+    <tr><th>弧度</th><td>$0$</td><td>$\frac\pi6$</td><td>$\frac\pi4$</td><td>$\frac\pi3$</td><td>$\frac\pi2$</td><td>$\frac{2\pi}3$</td><td>$\frac{3\pi}4$</td><td>$\frac{5\pi}6$</td><td>$\pi$</td><td>$\frac{3\pi}2$</td><td>$2\pi$</td></tr>
+  </table>
+  度化弧度：乘 $\dfrac\pi{180}$；弧度化度：乘 $\dfrac{180}\pi$。同界角改寫為 $\theta+2k\pi$。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　「弧度」跟半徑大小無關？</span>
+  同一個圓心角，放在大圓或小圓，所對的弧長與半徑成正比（扇形彼此相似），所以 $\dfrac sr$ 是固定值，只由角的「張開程度」決定。因此弧度是一個<strong>沒有單位的純數</strong>（長度除以長度），可以直接和其他實數一起運算，這正是它在數學上方便的原因。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（基本）</span>
+  (1) 將 $150^\circ$、$-225^\circ$ 化為弧度。(2) 將 $\dfrac{3\pi}4$、$\dfrac{7\pi}{6}$、$2$ 化為度。
+  <details><summary>看詳解</summary><div>
+    (1) $150\times\dfrac\pi{180}=\dfrac{5\pi}6$；$-225\times\dfrac\pi{180}=-\dfrac{5\pi}4$。<br>
+    (2) $\dfrac{3\pi}4\times\dfrac{180^\circ}\pi=135^\circ$；$\dfrac{7\pi}6\times\dfrac{180^\circ}\pi=210^\circ$；$2\times\dfrac{180^\circ}\pi=\dfrac{360^\circ}\pi\approx114.6^\circ$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（進階）</span>
+  (1) 判斷 $\sin2$、$\cos2$、$\tan2$ 的正負。(2) 比較 $\sin1$、$\sin2$、$\sin3$ 的大小。
+  <details><summary>看詳解</summary><div>
+    看到「$\sin2$」，先想到單位是<strong>弧度</strong>，不是 $2^\circ$。用 $\pi\approx3.14$、$\dfrac\pi2\approx1.57$ 定位。<br>
+    (1) $\dfrac\pi2&lt;2&lt;\pi$，第二象限：$\sin2&gt;0$，$\cos2&lt;0$，$\tan2&lt;0$。<br>
+    (2) 用 $\sin(\pi-x)=\sin x$ 把它們都換成 $0\sim\dfrac\pi2$ 之間的角（在這個範圍內 $\sin$ 隨角度增加而增加）：<br>
+    $\sin2=\sin(\pi-2)\approx\sin1.14$，$\sin3=\sin(\pi-3)\approx\sin0.14$。<br>
+    因為 $0.14&lt;1&lt;1.14$，所以 $\sin3&lt;\sin1&lt;\sin2$。（實際約 $0.141&lt;0.841&lt;0.909$。）
+  </div></details>
+</div>
+
+<h2>六、扇形的弧長與面積</h2>
+<p>有了弧度，扇形的公式會變得非常乾淨。回想用「度」時，圓心角 $n^\circ$ 的扇形弧長是 $2\pi r\times\dfrac n{360}$，又長又難記；改用弧度後只要一個乘法。</p>
+
+<svg width="320" height="220" viewBox="0 0 320 220" role="img" aria-label="半徑 r、圓心角 θ（弧度）的扇形，弧長 s">
+  <path d="M100,170 L260,170 A160,160 0 0 0 180,31.44 Z" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="2"/>
+  <path d="M140,170 A40,40 0 0 0 120,135.36" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="122" y="160" font-size="14" fill="#c0392b">θ</text>
+  <text x="170" y="190" font-size="14" fill="#1f2933">r</text>
+  <text x="122" y="95" font-size="14" fill="#1f2933">r</text>
+  <text x="248" y="88" font-size="14" fill="#2f5d8a">s = rθ</text>
+  <circle cx="100" cy="170" r="3" fill="#1f2933"/>
+  <text x="84" y="188" font-size="13" fill="#1f2933">O</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　扇形（圓心角 $\theta$ 用弧度）</span>
+  $$\text{弧長 } s=r\theta,\qquad \text{面積 } A=\frac12r^2\theta=\frac12rs,\qquad \text{周長}=2r+s.$$
+</div>
+
+<div class="box why">
+  <span class="label">為什麼</span>
+  弧長、面積都和圓心角成正比。整圓的圓心角是 $2\pi$，弧長 $2\pi r$、面積 $\pi r^2$，所以圓心角 $\theta$ 的扇形佔整圓的 $\dfrac\theta{2\pi}$：
+  $$s=2\pi r\cdot\frac{\theta}{2\pi}=r\theta,\qquad A=\pi r^2\cdot\frac{\theta}{2\pi}=\frac12r^2\theta.$$
+  再把 $r\theta=s$ 代入得 $A=\dfrac12rs$，形式和三角形面積「$\dfrac12\times$底$\times$高」很像（把扇形看成底為 $s$、高為 $r$ 的「彎曲三角形」）。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（基本）</span>
+  半徑 6、圓心角 $120^\circ$ 的扇形，求弧長與面積。
+  <details><summary>看詳解</summary><div>
+    公式要用弧度，先換算：$120^\circ=\dfrac{2\pi}3$。<br>
+    弧長 $s=6\times\dfrac{2\pi}3=4\pi$；面積 $A=\dfrac12\times6^2\times\dfrac{2\pi}3=12\pi$（或 $\dfrac12\times6\times4\pi=12\pi$）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（進階）</span>
+  一條長 20 公分的鐵絲圍成扇形（含兩條半徑與弧）。半徑為多少時扇形面積最大？最大面積與此時的圓心角各為何？
+  <details><summary>看詳解</summary><div>
+    設半徑 $r$、弧長 $s$，則 $2r+s=20$，$s=20-2r$。<br>
+    面積 $A=\dfrac12rs=\dfrac12r(20-2r)=r(10-r)=-(r-5)^2+25$。<br>
+    看到二次函數，配方求最大值：$r=5$ 時 $A$ 最大為 $25$ 平方公分。<br>
+    此時 $s=10$，圓心角 $\theta=\dfrac sr=2$ 弧度（約 $114.6^\circ$）。<br>
+    範圍檢查：需 $s&gt;0$ 且 $\theta&lt;2\pi$，$r=5$ 時都滿足。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（進階）</span>
+  半徑 6、圓心角 $\dfrac\pi3$ 的扇形，求弦與弧所圍成的弓形面積。
+  <details><summary>看詳解</summary><div>
+    弓形 $=$ 扇形 $-$ 三角形。<br>
+    扇形面積 $=\dfrac12\times36\times\dfrac\pi3=6\pi$。<br>
+    兩半徑夾 $60^\circ$ 且等長，三角形是邊長 6 的正三角形，面積 $=\dfrac{\sqrt3}4\times36=9\sqrt3$。<br>
+    弓形面積 $=6\pi-9\sqrt3$（約 $3.26$）。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　極坐標</span>
+  平面上一點 $P$ 也可以用「到原點的距離 $r$」與「$\overrightarrow{OP}$ 的方向角 $\theta$」來描述，記為 $P[r,\theta]$，稱為<strong>極坐標</strong>。由單位圓的想法立刻得到換算公式：
+  $$x=r\cos\theta,\quad y=r\sin\theta;\qquad r=\sqrt{x^2+y^2},\quad \cos\theta=\frac xr,\ \sin\theta=\frac yr.$$
+  <strong>例：</strong>(1) 把極坐標 $\left[4,\dfrac{5\pi}6\right]$ 化為直角坐標。(2) 把直角坐標 $(-1,-\sqrt3)$ 化為極坐標（$0\le\theta&lt;2\pi$）。
+  <details><summary>看詳解</summary><div>
+    (1) $x=4\cos\dfrac{5\pi}6=4\times\left(-\dfrac{\sqrt3}2\right)=-2\sqrt3$，$y=4\sin\dfrac{5\pi}6=4\times\dfrac12=2$，得 $(-2\sqrt3,2)$。<br>
+    (2) $r=\sqrt{1+3}=2$，$\cos\theta=-\dfrac12$、$\sin\theta=-\dfrac{\sqrt3}2$，第三象限，參考角 $\dfrac\pi3$，$\theta=\pi+\dfrac\pi3=\dfrac{4\pi}3$，得 $\left[2,\dfrac{4\pi}3\right]$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>由平方關係開根號後忘記判斷正負。</strong>例：「$\sin\theta=\tfrac35$，求 $\cos\theta$」直接寫 $\tfrac45$。錯在：$\cos^2\theta=\tfrac{16}{25}$ 只告訴你絕對值，$\theta$ 可能在第二象限。正確：先由條件判斷象限，資料不足時要寫 $\pm\tfrac45$ 並分別討論。</li>
+    <li><strong>把 $r$ 當成可正可負。</strong>終邊過 $(-3,4)$ 時有人寫 $\cos\theta=\tfrac{-3}{-5}$。錯在：$r=\sqrt{x^2+y^2}$ 是距離，一定為正；正負號只來自 $x,y$。</li>
+    <li><strong>同界角只考慮一圈。</strong>如例題 3，寫「第二象限角 $\Rightarrow 90^\circ&lt;\theta&lt;180^\circ$」再除以 2，會漏掉第三象限的答案。正確：寫成 $90^\circ+360^\circ k&lt;\theta&lt;180^\circ+360^\circ k$。</li>
+    <li><strong>化簡公式時正負號看錯。</strong>例如寫 $\cos(90^\circ+\theta)=\sin\theta$。錯在：符號要看「原函數 $\cos$」在 $90^\circ+\theta$（第二象限）的正負，應為 $\cos(90^\circ+\theta)=-\sin\theta$。</li>
+    <li><strong>度與弧度混用。</strong>$s=r\theta$、$A=\tfrac12r^2\theta$ 中的 $\theta$ 一定要是弧度；把 $120^\circ$ 直接代入會得到荒謬的答案。另外 $\sin2\ne\sin2^\circ$：$\sin2\approx0.909$，$\sin2^\circ\approx0.035$。用計算機時也要注意角度模式（DEG / RAD）。</li>
+    <li><strong>以為 $\tan90^\circ$ 是很大的數或 0。</strong>$90^\circ$ 終邊上的點 $x=0$，$\tan90^\circ$ <strong>沒有定義</strong>。</li>
+  </ul>
+</div>
+
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>求 $-870^\circ$ 的最小正同界角，並判斷它是第幾象限角。<div class="answer-space"></div></li>
+  <li>標準位置角 $\theta$ 的終邊過 $P(5,-12)$，求 $\sin\theta$、$\cos\theta$、$\tan\theta$。<div class="answer-space"></div></li>
+  <li>已知 $\cos\theta=-\dfrac35$ 且 $\tan\theta&gt;0$，求 $\sin\theta$ 與 $\tan\theta$。<div class="answer-space"></div></li>
+  <li>求 $\sin840^\circ+\cos(-300^\circ)+\tan495^\circ$。<div class="answer-space"></div></li>
+  <li>將 $210^\circ$ 化為弧度；將 $\dfrac{5\pi}{12}$ 化為度。<div class="answer-space"></div></li>
+  <li>扇形半徑 4、弧長 6，求圓心角（弧度）與面積。<div class="answer-space"></div></li>
+  <li>已知 $\tan\theta=3$，求 $\dfrac{\sin\theta+\cos\theta}{\sin\theta-\cos\theta}$。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $-870^\circ+360^\circ\times3=210^\circ$，第三象限角。<br>
+  2. $r=13$；$\sin\theta=-\dfrac{12}{13}$，$\cos\theta=\dfrac5{13}$，$\tan\theta=-\dfrac{12}5$。<br>
+  3. $\cos&lt;0$ 且 $\tan&gt;0$ → 第三象限；取 $x=-3,r=5$，$y=-4$：$\sin\theta=-\dfrac45$，$\tan\theta=\dfrac43$。<br>
+  4. $\sin840^\circ=\sin120^\circ=\dfrac{\sqrt3}2$；$\cos(-300^\circ)=\cos300^\circ=\dfrac12$；$\tan495^\circ=\tan135^\circ=-1$。和 $=\dfrac{\sqrt3-1}2$。<br>
+  5. $210^\circ=\dfrac{7\pi}6$；$\dfrac{5\pi}{12}=75^\circ$。<br>
+  6. $\theta=\dfrac sr=\dfrac32$ 弧度；$A=\dfrac12rs=12$。<br>
+  7. 分子分母同除以 $\cos\theta$（$\cos\theta\neq0$）：$\dfrac{\tan\theta+1}{\tan\theta-1}=\dfrac42=2$。
+</div></details>
+
+<h2>八、課後習題</h2>
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>若 $\theta$ 為第四象限角，判斷 $\sin\theta$、$\cos\theta$、$\tan\theta$、$\sin\theta\tan\theta$ 的正負。</li>
+  <li>求 $\sin(-1290^\circ)$。</li>
+  <li>將 $300^\circ$ 化為弧度；將 $-\dfrac{3\pi}4$ 化為度。</li>
+  <li>標準位置角 $\theta$（$0^\circ\le\theta&lt;360^\circ$）的終邊過 $(-\sqrt3,-1)$，求 $\sin\theta$、$\cos\theta$、$\tan\theta$ 與 $\theta$。</li>
+  <li>扇形半徑 8、圓心角 $45^\circ$，求弧長與面積。</li>
+</ol>
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>已知 $\sin\theta-\cos\theta=\dfrac12$，求 $\sin\theta\cos\theta$ 與 $\sin^3\theta-\cos^3\theta$。</li>
+  <li>化簡 $\dfrac{\cos(90^\circ+\theta)\sin(180^\circ-\theta)}{\sin(-\theta)\cos(270^\circ-\theta)}$。</li>
+  <li>求 $\cos^21^\circ+\cos^22^\circ+\cdots+\cos^290^\circ$。</li>
+  <li>若 $\theta$ 為第三象限角，則 $\dfrac\theta3$ 可能是第幾象限角？</li>
+  <li>扇形周長 16、面積 15，求半徑與圓心角（弧度）。</li>
+  <li>證明：$\dfrac{1-\sin\theta}{\cos\theta}=\dfrac{\cos\theta}{1+\sin\theta}$（$\cos\theta\ne0$）。</li>
+</ol>
+<h3>挑戰題</h3>
+<ol class="practice" start="12">
+  <li>已知 $\sin\theta$、$\cos\theta$ 是方程式 $2x^2-(\sqrt3+1)x+m=0$ 的兩根，且 $0&lt;\theta&lt;2\pi$，求 $m$ 與 $\theta$。</li>
+  <li>時鐘從 3:00 走到 3:40，時針與分針各轉了多少弧度？（順時針為負）</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. $\sin\theta&lt;0$，$\cos\theta&gt;0$，$\tan\theta&lt;0$，$\sin\theta\tan\theta&gt;0$（負乘負）。<br>
+  2. $-1290^\circ+360^\circ\times4=150^\circ$，$\sin150^\circ=\dfrac12$。<br>
+  3. $300^\circ=\dfrac{5\pi}3$；$-\dfrac{3\pi}4=-135^\circ$。<br>
+  4. $r=2$；$\sin\theta=-\dfrac12$，$\cos\theta=-\dfrac{\sqrt3}2$，$\tan\theta=\dfrac{\sqrt3}3$；第三象限、參考角 $30^\circ$，$\theta=210^\circ$。<br>
+  5. $45^\circ=\dfrac\pi4$；弧長 $=8\cdot\dfrac\pi4=2\pi$，面積 $=\dfrac12\cdot64\cdot\dfrac\pi4=8\pi$。<br>
+  6. 平方：$1-2\sin\theta\cos\theta=\dfrac14$，$\sin\theta\cos\theta=\dfrac38$。立方差：$\sin^3\theta-\cos^3\theta=(\sin\theta-\cos\theta)(\sin^2\theta+\sin\theta\cos\theta+\cos^2\theta)=\dfrac12\left(1+\dfrac38\right)=\dfrac{11}{16}$。<br>
+  7. 分子 $=(-\sin\theta)(\sin\theta)=-\sin^2\theta$；$\cos(270^\circ-\theta)=-\sin\theta$，分母 $=(-\sin\theta)(-\sin\theta)=\sin^2\theta$。原式 $=-1$。<br>
+  8. $\cos^2k^\circ+\cos^2(90-k)^\circ=1$，$k=1\sim44$ 共 44 對；加上 $\cos^245^\circ=\dfrac12$、$\cos^290^\circ=0$。答案 $\dfrac{89}2$。<br>
+  9. $180^\circ+360^\circ k&lt;\theta&lt;270^\circ+360^\circ k\Rightarrow60^\circ+120^\circ k&lt;\dfrac\theta3&lt;90^\circ+120^\circ k$。$k=0$：$60^\circ\sim90^\circ$（一）；$k=1$：$180^\circ\sim210^\circ$（三）；$k=2$：$300^\circ\sim330^\circ$（四）；之後循環。答：第一、三、四象限。<br>
+  10. $2r+s=16$、$\dfrac12rs=15$ → $r(16-2r)=30$ → $r^2-8r+15=0$ → $r=3$ 或 $5$。$r=3$ 時 $s=10$，$\theta=\dfrac{10}3$；$r=5$ 時 $s=6$，$\theta=\dfrac65$（兩者皆小於 $2\pi$，都合）。<br>
+  11. 交叉相乘：$(1-\sin\theta)(1+\sin\theta)=1-\sin^2\theta=\cos^2\theta=\cos\theta\cdot\cos\theta$，且 $1+\sin\theta\neq0$（因 $\cos\theta\ne0$ 時 $\sin\theta\ne-1$），故等式成立。<br>
+  12. 根與係數：$\sin\theta+\cos\theta=\dfrac{\sqrt3+1}2$，$\sin\theta\cos\theta=\dfrac m2$。平方：$\dfrac{4+2\sqrt3}4=1+m$，得 $m=\dfrac{\sqrt3}2$。方程式為 $2x^2-(\sqrt3+1)x+\dfrac{\sqrt3}2=0$，兩根 $\dfrac12$、$\dfrac{\sqrt3}2$。若 $\sin\theta=\dfrac12,\cos\theta=\dfrac{\sqrt3}2$，$\theta=\dfrac\pi6$；若 $\sin\theta=\dfrac{\sqrt3}2,\cos\theta=\dfrac12$，$\theta=\dfrac\pi3$。<br>
+  13. 分針 40 分鐘轉 $\dfrac{40}{60}$ 圈 $=240^\circ$，記 $-\dfrac{4\pi}3$；時針每分鐘轉 $0.5^\circ$，40 分鐘轉 $20^\circ$，記 $-\dfrac\pi9$。
+</div></details>
+
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <span class="label">📌 重點整理</span>
+  <table>
+    <tr><th>主題</th><th>重點</th></tr>
+    <tr><td>廣義角</td><td>逆時針為正、順時針為負；同界角 $\theta+360^\circ k=\theta+2k\pi$</td></tr>
+    <tr><td>定義</td><td>終邊過 $P(x,y)$，$r=\sqrt{x^2+y^2}$：$\sin\theta=\frac yr,\ \cos\theta=\frac xr,\ \tan\theta=\frac yx$</td></tr>
+    <tr><td>單位圓</td><td>終邊交單位圓於 $(\cos\theta,\sin\theta)$；$-1\le\sin\theta,\cos\theta\le1$</td></tr>
+    <tr><td>正負號</td><td>一全、二正、三切、四餘</td></tr>
+    <tr><td>基本關係</td><td>$\sin^2\theta+\cos^2\theta=1$，$1+\tan^2\theta=\sec^2\theta$，$\tan\theta=\frac{\sin\theta}{\cos\theta}$（正負號由象限決定）</td></tr>
+    <tr><td>化簡</td><td>$90^\circ n\pm\theta$：奇變偶不變，符號看象限；$\sin(-\theta)=-\sin\theta$、$\cos(-\theta)=\cos\theta$</td></tr>
+    <tr><td>弧度</td><td>$\pi=180^\circ$；$1$ 弧度 $\approx57.3^\circ$</td></tr>
+    <tr><td>扇形</td><td>$s=r\theta$，$A=\frac12r^2\theta=\frac12rs$（$\theta$ 用弧度）</td></tr>
+  </table>
+  下一課，我們把這些「任意角」的三角函數用到任意三角形上：利用 $\sin(180^\circ-\theta)=\sin\theta$ 與單位圓坐標，推出解三角形最重要的兩個工具——<strong>正弦定理與餘弦定理</strong>。
+</div>
+
+<footer class="lesson">
+  <span></span>
+  <a href="lesson_2_正弦定理與餘弦定理.html">下一課：正弦定理與餘弦定理 →</a>
+</footer>
+</div>
+</body>
+</html>
