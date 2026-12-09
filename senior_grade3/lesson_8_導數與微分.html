@@ -34,7 +34,7 @@
 <div class="box tip">
   <span class="label">📌 先備知識</span>
   <ul>
-    <li><strong>第 5 課〈函數的極限〉</strong>：極限的定義、左極限與右極限、$\dfrac{0}{0}$ 不定型的處理（因式分解約分、分式通分、分子有理化），以及函數在 $x=a$ 處<strong>連續</strong>的定義：$\displaystyle\lim_{x\to a}f(x)=f(a)$。</li>
+    <li><strong>第 7 課〈函數的極限〉</strong>：極限的定義、左極限與右極限、$\dfrac{0}{0}$ 不定型的處理（因式分解約分、分式通分、分子有理化），以及函數在 $x=a$ 處<strong>連續</strong>的定義：$\displaystyle\lim_{x\to a}f(x)=f(a)$。</li>
     <li><strong>高一〈直線方程式〉</strong>：過 $(x_1,y_1)$ 與 $(x_2,y_2)$ 兩點的直線斜率 $m=\dfrac{y_2-y_1}{x_2-x_1}$；過點 $(x_0,y_0)$ 且斜率為 $m$ 的點斜式 $y-y_0=m(x-x_0)$；兩直線平行則斜率相等。</li>
     <li><strong>高一〈多項式與二項式定理〉</strong>：乘法公式 $a^n-b^n=(a-b)(a^{n-1}+a^{n-2}b+\dots+b^{n-1})$，以及二項式展開 $(x+h)^n=\displaystyle\sum_{k=0}^{n}C^n_k x^{n-k}h^k$。</li>
     <li><strong>高一〈絕對值〉</strong>：$|x-a|=\begin{cases}x-a,&x\ge a,\\ -(x-a),&x \lt  a,\end{cases}$ 處理絕對值函數時常要分段討論。</li>
@@ -878,11 +878,11 @@ $$y'=18x+6=2(3x+1)\cdot 3.$$
 
 <div class="box ext">
   <span class="label">延伸　隱函數微分法（秒求圓與二次曲線的切線斜率）</span>
-  <p>在第 4 課〈二次曲線〉中，圓 $x^2+y^2=25$ 或橢圓 $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$ 的方程式把 $x$ 和 $y$ 混在一起，沒辦法寫成單一個函數 $y=f(x)$。這類由方程式 $F(x,y)=0$ 隱含定義的關係，如果要算切線斜率 $\dfrac{dy}{dx}$，完全不必費力把 $y$ 解出來——只要<strong>把 $y$ 想像成 $x$ 的函數 $y(x)$，方程式兩邊同時對 $x$ 微分</strong>，遇到 $y$ 的式子就套用連鎖律多乘一個 $\dfrac{dy}{dx}$！這種方法稱為<strong>隱函數微分法（Implicit Differentiation）</strong>。</p>
+  <p>在第 5 課〈二次曲線〉中，圓 $x^2+y^2=25$ 或橢圓 $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$ 的方程式把 $x$ 和 $y$ 混在一起，沒辦法寫成單一個函數 $y=f(x)$。這類由方程式 $F(x,y)=0$ 隱含定義的關係，如果要算切線斜率 $\dfrac{dy}{dx}$，完全不必費力把 $y$ 解出來——只要<strong>把 $y$ 想像成 $x$ 的函數 $y(x)$，方程式兩邊同時對 $x$ 微分</strong>，遇到 $y$ 的式子就套用連鎖律多乘一個 $\dfrac{dy}{dx}$！這種方法稱為<strong>隱函數微分法（Implicit Differentiation）</strong>。</p>
   <p>例如對圓 $x^2+y^2=25$ 兩邊對 $x$ 微分：</p>
   $$2x+2y\cdot\frac{dy}{dx}=0\quad\Longrightarrow\quad \frac{dy}{dx}=-\frac{x}{y}\qquad(y\ne 0).$$
   <p>在點 $(3,4)$ 的切線斜率立刻就是 $-\dfrac{3}{4}$！（你看：半徑斜率是 $\dfrac{4}{3}$，兩斜率乘積為 $-1$，正好證明圓的切線垂直於半徑！）</p>
-  <p><strong>實戰例題：</strong>用隱函數微分法求橢圓 $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$ 在點 $P\left(2,\dfrac{3\sqrt{3}}{2}\right)$ 處的切線方程式，並與第 4 課的切線公式比較。</p>
+  <p><strong>實戰例題：</strong>用隱函數微分法求橢圓 $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$ 在點 $P\left(2,\dfrac{3\sqrt{3}}{2}\right)$ 處的切線方程式，並與第 5 課的切線公式比較。</p>
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>先驗證點 $P$ 在橢圓上：$\dfrac{4}{16}+\dfrac{27/4}{9}=\dfrac{1}{4}+\dfrac{3}{4}=1$ ✔。接著兩邊對 $x$ 微分，記得 $\dfrac{d}{dx}(y^2)=2y\dfrac{dy}{dx}$！<br>
     ① 兩邊對 $x$ 微分：
@@ -894,7 +894,7 @@ $$y'=18x+6=2(3x+1)\cdot 3.$$
     ④ 由點斜式寫出切線方程式：
     $$y-\frac{3\sqrt{3}}{2}=-\frac{\sqrt{3}}{4}(x-2)\quad\Longrightarrow\quad y=-\frac{\sqrt{3}}{4}x+2\sqrt{3},$$
     兩邊同乘 $4$ 移項整理得 $\sqrt{3}\,x+4y=8\sqrt{3}$。<br>
-    <strong>與第 4 課切線公式對照：</strong>把 $\left(2,\dfrac{3\sqrt{3}}{2}\right)$ 代入「代入一半」公式 $\dfrac{x_0 x}{16}+\dfrac{y_0 y}{9}=1$，得 $\dfrac{2x}{16}+\dfrac{\frac{3\sqrt{3}}{2}y}{9}=1 \implies \dfrac{x}{8}+\dfrac{\sqrt{3}}{6}y=1$，同乘 $8\sqrt{3}$ 得 $\sqrt{3}\,x+4y=8\sqrt{3}$，完全一致！以前要背的二次曲線切線公式，現在用隱函數微分都能自己推導出來了！
+    <strong>與第 5 課切線公式對照：</strong>把 $\left(2,\dfrac{3\sqrt{3}}{2}\right)$ 代入「代入一半」公式 $\dfrac{x_0 x}{16}+\dfrac{y_0 y}{9}=1$，得 $\dfrac{2x}{16}+\dfrac{\frac{3\sqrt{3}}{2}y}{9}=1 \implies \dfrac{x}{8}+\dfrac{\sqrt{3}}{6}y=1$，同乘 $8\sqrt{3}$ 得 $\sqrt{3}\,x+4y=8\sqrt{3}$，完全一致！以前要背的二次曲線切線公式，現在用隱函數微分都能自己推導出來了！
   </div></details>
 </div>
 
