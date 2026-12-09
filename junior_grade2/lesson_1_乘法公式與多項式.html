@@ -1110,16 +1110,12 @@ $$23 \div 5 = 4 \cdots 3 \quad \Longleftrightarrow \quad 23 = 5 \times 4 + 3 \qu
       <p><strong>(2) 想法：</strong>被除式 $2x^3 + 5x^2 - 4x + 3$ 與除式 $x + 3$ 都已經按降冪排列且沒有缺項，可以直接做長除法。每一步都用「目前最高次項 $\div x$」決定商項，減法時特別留意負負得正。</p>
       $$\begin{array}{rrrrr}
        & & 2x^2 & -x & -1 \\
-      \cline{2-5}
-      x + 3\,\big) & 2x^3 & +5x^2 & -4x & +3 \\
-       & 2x^3 & +6x^2 & & \\
-      \cline{2-3}
+      x + 3\,\big) & \overline{2x^3} & \overline{+5x^2} & \overline{-4x} & \overline{+3} \\
+       & \underline{2x^3} & \underline{+6x^2} & & \\
        & & -x^2 & -4x & \\
-       & & -x^2 & -3x & \\
-      \cline{3-4}
+       & & \underline{-x^2} & \underline{-3x} & \\
        & & & -x & +3 \\
-       & & & -x & -3 \\
-      \cline{4-5}
+       & & & \underline{-x} & \underline{-3} \\
        & & & & 6
       \end{array}$$
       <p><strong>逐步說明：</strong></p>
@@ -1145,32 +1141,24 @@ $$23 \div 5 = 4 \cdots 3 \quad \Longleftrightarrow \quad 23 = 5 \times 4 + 3 \qu
       <p><strong>方法一：補 $0$ 後的多項式長除法</strong></p>
       $$\begin{array}{rrrrrr}
        & & & 2x^2 & +0x & -1 \\
-      \cline{2-6}
-      x^2 + 0x - 2\,\big) & 2x^4 & +0x^3 & -5x^2 & +3x & -1 \\
-       & 2x^4 & +0x^3 & -4x^2 & & \\
-      \cline{2-4}
+      x^2 + 0x - 2\,\big) & \overline{2x^4} & \overline{+0x^3} & \overline{-5x^2} & \overline{+3x} & \overline{-1} \\
+       & \underline{2x^4} & \underline{+0x^3} & \underline{-4x^2} & & \\
        & & 0x^3 & -x^2 & +3x & \\
-       & & 0x^3 & +0x^2 & +0x & \\
-      \cline{3-5}
+       & & \underline{0x^3} & \underline{+0x^2} & \underline{+0x} & \\
        & & & -x^2 & +3x & -1 \\
-       & & & -x^2 & +0x & +2 \\
-      \cline{4-6}
+       & & & \underline{-x^2} & \underline{+0x} & \underline{+2} \\
        & & & & 3x & -3
       \end{array}$$
 
       <p><strong>方法二：分離係數法（只寫出各次項的係數，缺項處補 $0$）</strong></p>
       $$\begin{array}{rrrrrr}
        & & & 2 & 0 & -1 \\
-      \cline{2-6}
-      1\;\;0\;\;-2\,\big) & 2 & 0 & -5 & 3 & -1 \\
-       & 2 & 0 & -4 & & \\
-      \cline{2-4}
+      1\;\;0\;\;-2\,\big) & \overline{2} & \overline{0} & \overline{-5} & \overline{3} & \overline{-1} \\
+       & \underline{2} & \underline{0} & \underline{-4} & & \\
        & & 0 & -1 & 3 & \\
-       & & 0 & 0 & 0 & \\
-      \cline{3-5}
+       & & \underline{0} & \underline{0} & \underline{0} & \\
        & & & -1 & 3 & -1 \\
-       & & & -1 & 0 & 2 \\
-      \cline{4-6}
+       & & & \underline{-1} & \underline{0} & \underline{2} \\
        & & & & 3 & -3
       \end{array}$$
       <p><em>關鍵提醒：</em>第一次相減後，$x^3$ 項的係數剛好變成 $0$，因此在商式的 $x$ 項位置也要寫出 $0$ 佔位，商式係數 <code>2  0  -1</code> 對應的是 $2x^2 + 0x - 1 = 2x^2 - 1$，千萬別誤看成 $2x - 1$！餘式係數 <code>3  -3</code> 對應 $3x - 3$，其次數為 $1$，嚴格小於除式的次數 $2$，計算結束。</p>
@@ -1211,16 +1199,12 @@ $$23 \div 5 = 4 \cdots 3 \quad \Longleftrightarrow \quad 23 = 5 \times 4 + 3 \qu
       <p>接著用長除法計算 $(2x^3 - 3x^2 - 4x - 1) \div (2x + 1)$：</p>
       $$\begin{array}{rrrrr}
        & & x^2 & -2x & -1 \\
-      \cline{2-5}
-      2x + 1\,\big) & 2x^3 & -3x^2 & -4x & -1 \\
-       & 2x^3 & +x^2 & & \\
-      \cline{2-3}
+      2x + 1\,\big) & \overline{2x^3} & \overline{-3x^2} & \overline{-4x} & \overline{-1} \\
+       & \underline{2x^3} & \underline{+x^2} & & \\
        & & -4x^2 & -4x & \\
-       & & -4x^2 & -2x & \\
-      \cline{3-4}
+       & & \underline{-4x^2} & \underline{-2x} & \\
        & & & -2x & -1 \\
-       & & & -2x & -1 \\
-      \cline{4-5}
+       & & & \underline{-2x} & \underline{-1} \\
        & & & & 0
       \end{array}$$
       <p>得 $B = x^2 - 2x - 1$，且餘式 $3$ 的次數（$0$ 次）嚴格小於 $B$ 的次數（$2$ 次），符合條件。</p>
@@ -1228,13 +1212,10 @@ $$23 \div 5 = 4 \cdots 3 \quad \Longleftrightarrow \quad 23 = 5 \times 4 + 3 \qu
       <p><strong>(3) 想法：</strong>「整除」代表餘式為 $0$。直接用長除法把 $2x^3 - 3x^2 + ax + b$ 除以 $x^2 - x - 2$，最後得到的餘式一定等於零多項式 $0$（一次項係數與常數項都必須是 $0$）。</p>
       $$\begin{array}{rrrrr}
        & & & 2x & -1 \\
-      \cline{2-5}
-      x^2 - x - 2\,\big) & 2x^3 & -3x^2 & +ax & +b \\
-       & 2x^3 & -2x^2 & -4x & \\
-      \cline{2-4}
+      x^2 - x - 2\,\big) & \overline{2x^3} & \overline{-3x^2} & \overline{+ax} & \overline{+b} \\
+       & \underline{2x^3} & \underline{-2x^2} & \underline{-4x} & \\
        & & -x^2 & +(a+4)x & +b \\
-       & & -x^2 & +x & +2 \\
-      \cline{3-5}
+       & & \underline{-x^2} & \underline{+x} & \underline{+2} \\
        & & & (a+3)x & +(b-2)
       \end{array}$$
       <p>因為整除，所以餘式 $(a + 3)x + (b - 2) = 0$，因此兩項係數皆為 $0$：</p>
@@ -1546,16 +1527,12 @@ $$23 \div 5 = 4 \cdots 3 \quad \Longleftrightarrow \quad 23 = 5 \times 4 + 3 \qu
     <p>看到被除式 $4x^3 - 7x + 5$ 缺了 $x^2$ 項，第一步務必先補上 $+0x^2$ 再列長除法直式：</p>
     $$\begin{array}{r|rrrr}
      & 2x^2 & -3x & +1 & \\
-    \cline{2-5}
-    2x+3 & 4x^3 & +0x^2 & -7x & +5 \\
-    & 4x^3 & +6x^2 & & \\
-    \cline{2-3}
+    2x+3 & \overline{4x^3} & \overline{+0x^2} & \overline{-7x} & \overline{+5} \\
+    & \underline{4x^3} & \underline{+6x^2} & & \\
     & & -6x^2 & -7x & \\
-    & & -6x^2 & -9x & \\
-    \cline{3-4}
+    & & \underline{-6x^2} & \underline{-9x} & \\
     & & & 2x & +5 \\
-    & & & 2x & +3 \\
-    \cline{4-5}
+    & & & \underline{2x} & \underline{+3} \\
     & & & & 2
     \end{array}$$
     <p><strong>答：</strong>商式為 $2x^2 - 3x + 1$，餘式為 $2$</p>
@@ -1566,16 +1543,12 @@ $$23 \div 5 = 4 \cdots 3 \quad \Longleftrightarrow \quad 23 = 5 \times 4 + 3 \qu
     <p>「能被 $x - 2$ 整除」代表用長除法除以 $x - 2$ 後，最後的餘式必須為 $0$。列長除法計算如下：</p>
     $$\begin{array}{r|rrrr}
      & 2x^2 & -x & -1 & \\
-    \cline{2-5}
-    x-2 & 2x^3 & -5x^2 & +x & +k \\
-    & 2x^3 & -4x^2 & & \\
-    \cline{2-3}
+    x-2 & \overline{2x^3} & \overline{-5x^2} & \overline{+x} & \overline{+k} \\
+    & \underline{2x^3} & \underline{-4x^2} & & \\
     & & -x^2 & +x & \\
-    & & -x^2 & +2x & \\
-    \cline{3-4}
+    & & \underline{-x^2} & \underline{+2x} & \\
     & & & -x & +k \\
-    & & & -x & +2 \\
-    \cline{4-5}
+    & & & \underline{-x} & \underline{+2} \\
     & & & & k-2
     \end{array}$$
     <p>因為整除，餘式 $k - 2 = 0$，解得 $k = 2$。</p>
@@ -1723,16 +1696,12 @@ $$23 \div 5 = 4 \cdots 3 \quad \Longleftrightarrow \quad 23 = 5 \times 4 + 3 \qu
     <p>被除式與除式皆無缺項且已降冪排列，直接列長除法直式：</p>
     $$\begin{array}{r|rrrr}
      & 2x^2 & +3x & -4 & \\
-    \cline{2-5}
-    3x-1 & 6x^3 & +7x^2 & -15x & +7 \\
-    & 6x^3 & -2x^2 & & \\
-    \cline{2-3}
+    3x-1 & \overline{6x^3} & \overline{+7x^2} & \overline{-15x} & \overline{+7} \\
+    & \underline{6x^3} & \underline{-2x^2} & & \\
     & & 9x^2 & -15x & \\
-    & & 9x^2 & -3x & \\
-    \cline{3-4}
+    & & \underline{9x^2} & \underline{-3x} & \\
     & & & -12x & +7 \\
-    & & & -12x & +4 \\
-    \cline{4-5}
+    & & & \underline{-12x} & \underline{+4} \\
     & & & & 3
     \end{array}$$
     <p><strong>答：</strong>商式為 $2x^2 + 3x - 4$，餘式為 $3$</p>
@@ -1773,16 +1742,12 @@ $$23 \div 5 = 4 \cdots 3 \quad \Longleftrightarrow \quad 23 = 5 \times 4 + 3 \qu
     <p>被除式缺 $x^2$ 項，除式缺 $x$ 項，兩邊都要補零對齊後再做長除法：</p>
     $$\begin{array}{r|rrrrr}
      & x^2 & +2x & +1 & & \\
-    \cline{2-6}
-    x^2+0x-1 & x^4 & +2x^3 & +0x^2 & +ax & +b \\
-    & x^4 & +0x^3 & -x^2 & & \\
-    \cline{2-4}
+    x^2+0x-1 & \overline{x^4} & \overline{+2x^3} & \overline{+0x^2} & \overline{+ax} & \overline{+b} \\
+    & \underline{x^4} & \underline{+0x^3} & \underline{-x^2} & & \\
     & & 2x^3 & +x^2 & +ax & \\
-    & & 2x^3 & +0x^2 & -2x & \\
-    \cline{3-5}
+    & & \underline{2x^3} & \underline{+0x^2} & \underline{-2x} & \\
     & & & x^2 & +(a+2)x & +b \\
-    & & & x^2 & +0x & -1 \\
-    \cline{4-6}
+    & & & \underline{x^2} & \underline{+0x} & \underline{-1} \\
     & & & & (a+2)x & +(b+1)
     \end{array}$$
     <p>因為整除，餘式 $(a + 2)x + (b + 1)$ 必為零多項式，故各係數皆為 $0$：
